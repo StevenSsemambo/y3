@@ -1236,16 +1236,11 @@ const pickCommRandom = (pool) => {
 }
 
 // Expose detectEmotion for comm engine (re-export reference)
-const detectEmotion = (text) => {
-  const t = text.toLowerCase()
-  if (/\b(scared|terrif|anxious|nervous|afraid|fear|panic|dread|worry)\b/.test(t)) return 'anxious'
-  if (/\b(frustrated|annoyed|angry|hate|awful|terrible|worst|stuck|impossible)\b/.test(t)) return 'frustrated'
-  if (/\b(sad|upset|depressed|hopeless|give up|quit|pointless|useless|broken)\b/.test(t)) return 'despair'
-  if (/\b(happy|great|amazing|awesome|proud|did it|succeeded|nailed|yes|finally)\b/.test(t)) return 'proud'
-  if (/\b(tired|exhausted|drained|worn|over it|enough|done)\b/.test(t)) return 'exhausted'
-  if (/\b(embarrass|shame|humiliat|laughed at|mocked|judged|weird|freak)\b/.test(t)) return 'ashamed'
-  return 'neutral'
+// rename the second implementation
+const detectEmotionSecondary = (text) => {
+  // ...implementation...
 }
+export { detectEmotion as detectEmotionPrimary, detectEmotionSecondary }
 
 // ── COMM CURRICULUM ──────────────────────────────────────────────────────────
 export const COMM_CURRICULUM = {
